@@ -67,10 +67,10 @@ footer .in{max-width:1000px;margin:0 auto;padding:28px 24px;display:flex;flex-wr
 <div class="eyebrow">Case study · Microsoft Intune</div>
 <h1>Intune baseline: enrollment, compliance, BitLocker and updates</h1>
 <p class="lede">Bringing an unmanaged Windows PC under Microsoft Intune with a security baseline, and tracking down why one check kept failing.</p>
-<div class="tags"><span class="status wip">In progress</span><span class="tag">Intune</span><span class="tag">Entra ID</span><span class="tag">BitLocker</span><span class="tag">Windows Update</span></div>
+<div class="tags"><span class="status done">Complete</span><span class="tag">Intune</span><span class="tag">Entra ID</span><span class="tag">BitLocker</span><span class="tag">Windows Update</span></div>
 </div></div>
 <main>
-<div class="facts"><div class="fact"><b>3</b><span>policies built and assigned</span></div><div class="fact"><b>1</b><span>encrypted-but-unprotected drive fixed</span></div><div class="fact"><b>1</b><span>recovery key escrowed to Entra ID</span></div></div>
+<div class="facts"><div class="fact"><b>10/10</b><span>compliance checks passing</span></div><div class="fact"><b>1</b><span>encrypted-but-unprotected drive fixed</span></div><div class="fact"><b>1</b><span>recovery key escrowed to Entra ID</span></div></div>
 
 <section><h2>The problem</h2>
 <p>A small business has Windows laptops with no central management: no encryption, inconsistent updates, and no way to tell if a lost laptop is protected.</p></section>
@@ -104,8 +104,8 @@ footer .in{max-width:1000px;margin:0 auto;padding:28px 24px;display:flex;flex-wr
 <p>Intune now reports the BitLocker check as <b>Compliant</b>, and the recovery key is visible on the device record, so a helpdesk can unlock the laptop if it's ever needed.</p></section>
 <figure><img src="img/intune-recovery-keys-escrowed.png" alt="Intune device page listing BitLocker recovery key IDs" loading="lazy">
 <figcaption>Recovery keys saved to Entra ID and visible in Intune (key IDs only, keys hidden).</figcaption></figure>
-<figure><img src="img/intune-compliance-after-bitlocker.png" alt="Compliance baseline with BitLocker compliant" loading="lazy">
-<figcaption>BitLocker, TPM, Secure Boot and Defender checks compliant after the fix.</figcaption></figure>
+<figure><img src="img/intune-compliance-10of10.png" alt="Compliance baseline with all 10 settings compliant" loading="lazy">
+<figcaption>All 10 baseline checks compliant. Firewall and antivirus briefly showed a reporting error right after the restart and cleared on the next check-in.</figcaption></figure>
 <section><h2>What I'd check on a client's devices</h2>
 <ul>
 <li><b>"Encrypted" isn't "protected."</b> A drive can be fully encrypted with protection off and no saved key. I check protection status and key escrow, not just the encryption percentage.</li>

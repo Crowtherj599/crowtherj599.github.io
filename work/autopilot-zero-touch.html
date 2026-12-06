@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-touch setup: Autopilot plus app deployment | Crowther Endpoint &amp; Network</title>
+<meta name="description" content="Wiping a PC remotely and having it come back named, joined, locked down and with its software installed, without IT touching it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F7F5;font-family:Inter,system-ui,sans-serif;color:#13201C;line-height:1.6;font-size:17px}
+a{color:#0F5F58}a:hover{color:#0A4540}
+header{background:#fff;border-bottom:1px solid #DDE2DE}
+nav{max-width:1000px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#13201C;text-decoration:none;display:flex;align-items:center;gap:10px}
+.navlinks{display:flex;flex-wrap:wrap;gap:22px;font-size:15px;font-weight:500;align-items:center}
+.navlinks a{color:#13201C;text-decoration:none}
+.navlinks a.cta{background:#0F766E;color:#fff;padding:11px 18px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.hero{background:#13201C;color:#F6F7F5}
+.hero .in{max-width:1000px;margin:0 auto;padding:64px 24px 56px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8FD6CC}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4.6vw,52px);line-height:1.08}
+.lede{margin:0;font-size:19px;color:#C9D3CF;max-width:720px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid #3B4C46;color:#C9D3CF;padding:4px 10px;border-radius:99px}
+main{max-width:1000px;margin:0 auto;padding:48px 24px 72px;display:flex;flex-direction:column;gap:40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fact{background:#fff;border:1px solid #DDE2DE;border-radius:12px;padding:18px}
+.fact b{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;color:#0F5F58}
+.fact span{color:#4A5A54;font-size:15px}
+section h2{margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:28px}
+section p{margin:0 0 12px}
+section ul,section ol{margin:0 0 12px;padding-left:22px}
+section li{margin:4px 0}
+figure{margin:0;background:#fff;border:1px solid #DDE2DE;border-radius:12px;padding:12px}
+figure img{width:100%;height:auto;border-radius:6px;display:block}
+figcaption{font-size:14px;color:#4A5A54;padding:10px 4px 2px}
+.status{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 10px;border-radius:99px;align-self:flex-start}
+.done{background:#E3F2EF;color:#0F5F58}.wip{background:#FFF4DC;color:#8A5A00}.plan{background:#EEF2EF;color:#5B6B65}
+.callout{background:#fff;border-left:4px solid #0F766E;border-radius:8px;padding:18px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #DDE2DE;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.card:hover{border-color:#0F766E}
+.card h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px}
+.card p{margin:0;color:#4A5A54}
+.card .go{margin-top:auto;font-weight:600;color:#0F5F58}
+.price{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#13201C}
+.price small{display:block;font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:#4A5A54;margin-top:2px}
+.card ul{margin:0;padding-left:20px;color:#2C3A35}
+.card.pick{border:2px solid #0F766E}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:12px;background:#0F766E;color:#fff;padding:4px 10px;border-radius:99px;align-self:flex-start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.btn{background:#0F766E;color:#fff;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:8px;min-height:48px;display:inline-flex;align-items:center;align-self:flex-start}
+.btn:hover{color:#fff;background:#0F5F58}
+code{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#EEF2EF;padding:1px 5px;border-radius:4px}
+footer{border-top:1px solid #DDE2DE;background:#fff}
+footer .in{max-width:1000px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:15px;color:#4A5A54}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0F766E" stroke-width="2" aria-hidden="true"><circle cx="14" cy="6" r="3"></circle><circle cx="6" cy="22" r="3"></circle><circle cx="22" cy="22" r="3"></circle><path d="M14 9v5M14 14l-6 5M14 14l6 5"></path></svg> Crowther Endpoint &amp; Network</a>
+<div class="navlinks"><a href="/#services">Services</a><a href="/msp/">For MSPs</a><a href="/work/">Case studies</a><a href="/#about">About</a><a class="cta" href="/#contact">Book a call</a></div>
+</nav></header>
+<div class="hero"><div class="in">
+<div class="eyebrow">Case study · Windows Autopilot · Win32 apps</div>
+<h1>Zero-touch setup: Autopilot plus app deployment</h1>
+<p class="lede">Wiping a PC remotely and having it come back named, joined, locked down and with its software installed, without IT touching it.</p>
+<div class="tags"><span class="status done">Complete</span><span class="tag">Autopilot</span><span class="tag">Intune</span><span class="tag">Win32 apps</span><span class="tag">Entra ID</span></div>
+</div></div>
+<main>
+<div class="facts"><div class="fact"><b>0</b><span>hands-on setup steps by IT</span></div><div class="fact"><b>0</b><span>local admin rights for the user</span></div><div class="fact"><b>1</b><span>app installed silently as System</span></div></div>
+
+<section><h2>The problem</h2>
+<p>Every new or reassigned laptop costs a technician an hour or more: install Windows, join it, rename it, install the apps, remove admin rights. It's slow, and every machine ends up slightly different.</p></section>
+<section><h2>Registering the device</h2>
+<ol>
+<li>Collected the PC's <b>hardware hash</b> with <code>Get-WindowsAutopilotInfo</code> and imported the CSV into Intune. For new hardware, a reseller can do this at purchase.</li>
+<li>Created a dynamic device group, <b>LAB - Autopilot Devices</b>, that picks up every Autopilot device automatically using the rule <code>device.devicePhysicalIDs -any _ -startsWith "[ZTDid]"</code>.</li>
+<li>Built a <b>user-driven deployment profile</b> assigned to that group: Microsoft Entra joined, license and privacy screens hidden, the user set up as a <b>standard user</b> (no local admin), and the device named <code>LAB-%RAND:5%</code>.</li>
+</ol></section>
+<figure><img src="img/autopilot-profile.png" alt="Autopilot deployment profile settings summary" loading="lazy">
+<figcaption>The deployment profile: Entra join, standard user, naming template.</figcaption></figure>
+<figure><img src="img/autopilot-device-assigned.png" alt="Autopilot device list showing profile status Assigned" loading="lazy">
+<figcaption>The device registered in Autopilot with its profile assigned.</figcaption></figure>
+<section><h2>Packaging the app</h2>
+<p>I wrapped the 7-Zip MSI with Microsoft's <b>Win32 Content Prep Tool</b> into an <code>.intunewin</code> package and added it as a Win32 app, assigned as Required to the Autopilot device group:</p>
+<ul>
+<li><b>Silent install and uninstall</b> with <code>msiexec /qn</code>, run as System so the user needs no admin rights.</li>
+<li><b>Detection</b> by the MSI product code, so Intune can confirm the install instead of assuming it.</li>
+<li><b>Requirements:</b> 64-bit Windows only. <b>Restarts</b> only when the installer's return code asks for one.</li>
+</ul>
+<p>I used Win32 rather than a plain MSI line-of-business app on purpose. Microsoft warns that mixing the two during Autopilot can make them collide and fail setup, and Win32 adds detection rules, requirements and supersedence.</p></section>
+<figure><img src="img/win32-program.png" alt="Win32 app program settings: silent install and uninstall commands, return codes" loading="lazy">
+<figcaption>Install, uninstall and return-code settings for the Win32 app.</figcaption></figure>
+<figure><img src="img/win32-detection.png" alt="MSI product code detection rule" style="max-width:600px;margin:0 auto;display:block" loading="lazy">
+<figcaption>Detection by MSI product code.</figcaption></figure>
+<section><h2>The test: wipe and rebuild</h2>
+<p>I sent a remote <b>Wipe</b> from Intune. The PC reset itself, recognized its Autopilot registration during setup, and the test user signed in with MFA. Without any further steps from IT:</p>
+<ul>
+<li>It joined Microsoft Entra ID and enrolled in Intune with the test user as primary user.</li>
+<li>It named itself <b>LAB-09347</b>, and the old device record was replaced.</li>
+<li>The user landed as a standard user, so they can't install software or turn off security settings themselves.</li>
+<li>The Intune Management Extension installed itself, then installed 7-Zip silently.</li>
+</ul></section>
+<figure><img src="img/autopilot-setting-up.png" alt="Windows setup screen: Please wait while we set up your device" loading="lazy">
+<figcaption>Autopilot taking over during Windows setup.</figcaption></figure>
+<figure><img src="img/autopilot-device-name.png" alt="Windows About page showing device name LAB-09347" style="max-width:700px;margin:0 auto;display:block" loading="lazy">
+<figcaption>The naming template applied.</figcaption></figure>
+<figure><img src="img/win32-installed-start.png" alt="7-Zip File Manager in the Start menu" style="max-width:425px;margin:0 auto;display:block" loading="lazy">
+<figcaption>7-Zip installed with no one touching the PC.</figcaption></figure>
+<section><h2>What I learned along the way</h2>
+<ul>
+<li><b>Plan for wait time.</b> The import was quick, but the device took a while to join the dynamic group and get its profile. Wiping before the profile says "Assigned" gives the user plain Windows setup instead of the company one.</li>
+<li><b>Device names max out at 15 characters.</b> The VM's serial number was too long for <code>%SERIAL%</code>, so I used <code>%RAND:5%</code>.</li>
+<li><b>Win32 apps arrive after the management agent.</b> On a brand-new device the first app check can lag; a sync from the device speeds it up.</li>
+<li><b>Expect "Noncompliant" right after a rebuild</b> until encryption finishes and the device sends a fresh health report.</li>
+<li><b>Set the time zone by policy.</b> The rebuilt PC defaulted to Pacific time; for a client I'd push it with a configuration profile.</li>
+</ul></section>
+
+<div class="callout"><b>Want this for your business?</b> Autopilot and app deployment are part of the Intune and Microsoft 365 baseline, from $950 for up to 25 users. <a href="/#contact">Book a free 20-minute call</a>.</div>
+<p><a href="/work/">← All case studies</a></p>
+</main>
+<footer><div class="in"><span>Crowther Endpoint &amp; Network · Meraki &amp; Intune for multi-site businesses</span>
+<span><a href="mailto:crowtherendpoint@gmail.com">crowtherendpoint@gmail.com</a> · <a href="https://github.com/Crowtherj599/meraki-intune-lab">Lab source on GitHub</a></span></div></footer>
+</body>
+</html>
