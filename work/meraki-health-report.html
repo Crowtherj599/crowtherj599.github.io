@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meraki health report: from dashboard data to a fix list | Crowther Endpoint &amp; Network</title>
+<meta name="description" content="A read-only Python tool that pulls an organization&#x27;s Meraki data and turns it into a one-page report: what&#x27;s wrong, in order of risk, in plain English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F7F5;font-family:Inter,system-ui,sans-serif;color:#13201C;line-height:1.6;font-size:17px}
+a{color:#0F5F58}a:hover{color:#0A4540}
+header{background:#fff;border-bottom:1px solid #DDE2DE}
+nav{max-width:1000px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#13201C;text-decoration:none;display:flex;align-items:center;gap:10px}
+.navlinks{display:flex;flex-wrap:wrap;gap:22px;font-size:15px;font-weight:500;align-items:center}
+.navlinks a{color:#13201C;text-decoration:none}
+.navlinks a.cta{background:#0F766E;color:#fff;padding:11px 18px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.hero{background:#13201C;color:#F6F7F5}
+.hero .in{max-width:1000px;margin:0 auto;padding:64px 24px 56px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8FD6CC}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4.6vw,52px);line-height:1.08}
+.lede{margin:0;font-size:19px;color:#C9D3CF;max-width:720px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid #3B4C46;color:#C9D3CF;padding:4px 10px;border-radius:99px}
+main{max-width:1000px;margin:0 auto;padding:48px 24px 72px;display:flex;flex-direction:column;gap:40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fact{background:#fff;border:1px solid #DDE2DE;border-radius:12px;padding:18px}
+.fact b{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;color:#0F5F58}
+.fact span{color:#4A5A54;font-size:15px}
+section h2{margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:28px}
+section p{margin:0 0 12px}
+section ul,section ol{margin:0 0 12px;padding-left:22px}
+section li{margin:4px 0}
+figure{margin:0;background:#fff;border:1px solid #DDE2DE;border-radius:12px;padding:12px}
+figure img{width:100%;height:auto;border-radius:6px;display:block}
+figcaption{font-size:14px;color:#4A5A54;padding:10px 4px 2px}
+.status{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 10px;border-radius:99px;align-self:flex-start}
+.done{background:#E3F2EF;color:#0F5F58}.wip{background:#FFF4DC;color:#8A5A00}.plan{background:#EEF2EF;color:#5B6B65}
+.callout{background:#fff;border-left:4px solid #0F766E;border-radius:8px;padding:18px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #DDE2DE;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.card:hover{border-color:#0F766E}
+.card h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px}
+.card p{margin:0;color:#4A5A54}
+.card .go{margin-top:auto;font-weight:600;color:#0F5F58}
+code{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#EEF2EF;padding:1px 5px;border-radius:4px}
+footer{border-top:1px solid #DDE2DE;background:#fff}
+footer .in{max-width:1000px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:15px;color:#4A5A54}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0F766E" stroke-width="2" aria-hidden="true"><circle cx="14" cy="6" r="3"></circle><circle cx="6" cy="22" r="3"></circle><circle cx="22" cy="22" r="3"></circle><path d="M14 9v5M14 14l-6 5M14 14l6 5"></path></svg> Crowther Endpoint &amp; Network</a>
+<div class="navlinks"><a href="/#services">Services</a><a href="/work/">Case studies</a><a href="/#about">About</a><a class="cta" href="/#contact">Book a call</a></div>
+</nav></header>
+<div class="hero"><div class="in">
+<div class="eyebrow">Case study · Cisco Meraki</div>
+<h1>Meraki health report: from dashboard data to a fix list</h1>
+<p class="lede">A read-only Python tool that pulls an organization&#x27;s Meraki data and turns it into a one-page report: what&#x27;s wrong, in order of risk, in plain English.</p>
+<div class="tags"><span class="status done">Complete</span><span class="tag">Python</span><span class="tag">Meraki Dashboard API</span><span class="tag">Read-only</span></div>
+</div></div>
+<main>
+<div class="facts"><div class="fact"><b>4</b><span>devices checked (firewall, switch, AP, camera)</span></div><div class="fact"><b>5</b><span>issues found and ranked</span></div><div class="fact"><b>0</b><span>changes made to the network</span></div></div>
+
+<section><h2>The problem</h2>
+<p>Businesses with several locations often don't know which Meraki devices are offline, which are running old firmware, or whether a Wi-Fi network was left with a weak password, until something breaks. The Meraki dashboard has all of that information, but it's spread across many pages.</p></section>
+<section><h2>What I built</h2>
+<ul>
+<li>A Python script that calls the Meraki Dashboard API using <b>only read requests</b>. It can't change anything.</li>
+<li>It checks licensing, device status (online, alerting, offline, dormant), firmware, Wi-Fi security and device naming.</li>
+<li>It writes a single HTML report with the findings ranked by risk, plus a saved copy of the data so the report can be rebuilt without touching the network again.</li>
+</ul>
+<p>I tested it against a Cisco DevNet sandbox organization with four virtual devices, using read-only (Observer) access.</p></section>
+<figure><img src="img/meraki-report.png" alt="Meraki health report showing device counts and a ranked fix list" loading="lazy">
+<figcaption>The report generated from the Cisco DevNet sandbox. Serial numbers and IDs are masked.</figcaption></figure>
+<section><h2>What it found</h2>
+<ol>
+<li><b>Licensing showed "License Required."</b> In a real network this is the first thing to fix, because unlicensed Meraki devices stop working.</li>
+<li><b>All 4 devices were dormant.</b> Expected for virtual sandbox devices. In a real organization, dormant devices hide outages and waste licenses.</li>
+<li><b>All 4 devices weren't on their configured firmware.</b> The fix is a scheduled upgrade window.</li>
+<li><b>The Wi-Fi used a shared password with WPA2 only.</b> I'd recommend WPA2/WPA3 mode and a password-rotation routine.</li>
+<li><b>No device had a name.</b> Naming by site and role makes alerts readable when something goes down.</li>
+</ol></section>
+<section><h2>What I improved along the way</h2>
+<p>The first version missed three of these issues and printed a confusing licensing line. I added the missing checks, ordered the list by risk, and added an offline mode. Testing against real data before handing a tool to a client is the point of a lab.</p></section>
+<section><h2>Source</h2><p>The script and the full write-up are on GitHub: <a href="https://github.com/Crowtherj599/meraki-intune-lab/tree/main/meraki-health-report">meraki-health-report</a>.</p></section>
+
+<div class="callout"><b>Want this for your business?</b> A health check of your Meraki organization starts at $350. <a href="/#contact">Book a free 20-minute call</a>.</div>
+<p><a href="/work/">← All case studies</a></p>
+</main>
+<footer><div class="in"><span>Crowther Endpoint &amp; Network · Meraki &amp; Intune for multi-site businesses</span>
+<span><a href="mailto:crowtherendpoint@gmail.com">crowtherendpoint@gmail.com</a> · <a href="https://github.com/Crowtherj599/meraki-intune-lab">Lab source on GitHub</a></span></div></footer>
+</body>
+</html>
