@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked down by default: admin access, warnings and patch control | Crowther Endpoint &amp; Network</title>
+<meta name="description" content="Users have no admin rights, so IT needs a safe way in. Plus a clear warning when a device falls out of line, and control over which Windows version and patches land when.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F7F5;font-family:Inter,system-ui,sans-serif;color:#13201C;line-height:1.6;font-size:17px}
+a{color:#0F5F58}a:hover{color:#0A4540}
+header{background:#fff;border-bottom:1px solid #DDE2DE}
+nav{max-width:1000px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#13201C;text-decoration:none;display:flex;align-items:center;gap:10px}
+.navlinks{display:flex;flex-wrap:wrap;gap:22px;font-size:15px;font-weight:500;align-items:center}
+.navlinks a{color:#13201C;text-decoration:none}
+.navlinks a.cta{background:#0F766E;color:#fff;padding:11px 18px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.hero{background:#13201C;color:#F6F7F5}
+.hero .in{max-width:1000px;margin:0 auto;padding:64px 24px 56px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8FD6CC}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4.6vw,52px);line-height:1.08}
+.lede{margin:0;font-size:19px;color:#C9D3CF;max-width:720px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid #3B4C46;color:#C9D3CF;padding:4px 10px;border-radius:99px}
+main{max-width:1000px;margin:0 auto;padding:48px 24px 72px;display:flex;flex-direction:column;gap:40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fact{background:#fff;border:1px solid #DDE2DE;border-radius:12px;padding:18px}
+.fact b{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;color:#0F5F58}
+.fact span{color:#4A5A54;font-size:15px}
+section h2{margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:28px}
+section p{margin:0 0 12px}
+section ul,section ol{margin:0 0 12px;padding-left:22px}
+section li{margin:4px 0}
+figure{margin:0;background:#fff;border:1px solid #DDE2DE;border-radius:12px;padding:12px}
+figure img{width:100%;height:auto;border-radius:6px;display:block}
+figcaption{font-size:14px;color:#4A5A54;padding:10px 4px 2px}
+.status{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 10px;border-radius:99px;align-self:flex-start}
+.done{background:#E3F2EF;color:#0F5F58}.wip{background:#FFF4DC;color:#8A5A00}.plan{background:#EEF2EF;color:#5B6B65}
+.callout{background:#fff;border-left:4px solid #0F766E;border-radius:8px;padding:18px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #DDE2DE;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.card:hover{border-color:#0F766E}
+.card h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px}
+.card p{margin:0;color:#4A5A54}
+.card .go{margin-top:auto;font-weight:600;color:#0F5F58}
+.price{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#13201C}
+.price small{display:block;font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:#4A5A54;margin-top:2px}
+.card ul{margin:0;padding-left:20px;color:#2C3A35}
+.card.pick{border:2px solid #0F766E}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:12px;background:#0F766E;color:#fff;padding:4px 10px;border-radius:99px;align-self:flex-start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.btn{background:#0F766E;color:#fff;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:8px;min-height:48px;display:inline-flex;align-items:center;align-self:flex-start}
+.btn:hover{color:#fff;background:#0F5F58}
+code{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#EEF2EF;padding:1px 5px;border-radius:4px}
+footer{border-top:1px solid #DDE2DE;background:#fff}
+footer .in{max-width:1000px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:15px;color:#4A5A54}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0F766E" stroke-width="2" aria-hidden="true"><circle cx="14" cy="6" r="3"></circle><circle cx="6" cy="22" r="3"></circle><circle cx="22" cy="22" r="3"></circle><path d="M14 9v5M14 14l-6 5M14 14l6 5"></path></svg> Crowther Endpoint &amp; Network</a>
+<div class="navlinks"><a href="/#services">Services</a><a href="/msp/">For MSPs</a><a href="/work/">Case studies</a><a href="/#about">About</a><a class="cta" href="/#contact">Book a call</a></div>
+</nav></header>
+<div class="hero"><div class="in">
+<div class="eyebrow">Case study · Windows LAPS · Compliance · Update control</div>
+<h1>Locked down by default: admin access, warnings and patch control</h1>
+<p class="lede">Users have no admin rights, so IT needs a safe way in. Plus a clear warning when a device falls out of line, and control over which Windows version and patches land when.</p>
+<div class="tags"><span class="status done">Complete</span><span class="tag">Windows LAPS</span><span class="tag">Intune compliance</span><span class="tag">Windows Update</span><span class="tag">Entra ID</span></div>
+</div></div>
+<main>
+<div class="facts"><div class="fact"><b>0</b><span>shared admin passwords</span></div><div class="fact"><b>1 hour</b><span>before a used admin password is replaced</span></div><div class="fact"><b>1 day</b><span>to force an emergency patch</span></div></div>
+
+<section><h2>The problem</h2>
+<p>Once users are standard users, IT still needs admin rights now and then: to run a fix, check encryption or install something by hand. Many small businesses solve that with one local admin password shared across every PC and never changed. If that password leaks, every machine is open.</p>
+<p>Two more gaps usually come with it: nobody tells the user when their laptop falls out of compliance, and Windows versions and patches arrive whenever Microsoft decides.</p></section>
+<section><h2>Windows LAPS: a unique admin password per PC</h2>
+<p>In my Microsoft 365 Business Premium test tenant, I set up Windows LAPS with an Intune account protection policy:</p>
+<ul>
+<li><b>A dedicated admin account</b>, <code>lapsadmin</code>, that Windows creates and manages itself, instead of reusing the built-in Administrator.</li>
+<li><b>Each PC gets its own random password</b>, backed up to Microsoft Entra ID only and changed every 7 days.</li>
+<li><b>One-time use:</b> 1 hour after someone signs in with it, Windows changes the password and signs that session out, so a password read for one job is useless afterward.</li>
+</ul></section>
+<figure><img src="img/laps-policy.png" alt="Intune LAPS policy: backup to Entra ID, 7-day password age, reset and sign out after use, managed account lapsadmin" style="max-width:760px;margin:0 auto;display:block" loading="lazy">
+<figcaption>The LAPS policy settings.</figcaption></figure>
+<section><h2>Testing it</h2>
+<p>On the Autopilot-built PC, where the signed-in user is a standard user, I read the device's current password from Intune and used it to approve an admin PowerShell window as <code>lapsadmin</code>. From there I checked the drive: BitLocker <b>Protection On</b>, with both the TPM and recovery-key protectors in place. Because of the post-use setting, that password stops working an hour later, so it can't be reused.</p></section>
+<figure><img src="img/laps-elevated-bitlocker.png" alt="Admin PowerShell as lapsadmin showing BitLocker protection on with TPM and numerical password protectors" loading="lazy">
+<figcaption>An admin task done with the LAPS account on a standard-user PC.</figcaption></figure>
+<section><h2>Warning users before access is cut off</h2>
+<p>Conditional Access already blocks company email and files on a noncompliant device. Without a warning, the user only finds out when Outlook stops working. I added actions to the compliance policy:</p>
+<ul>
+<li><b>An email to the user right away</b> from a branded template, explaining what's wrong and how to fix it.</li>
+<li><b>A 1-day grace period</b> before the device is marked noncompliant, so a pending restart or a slow encryption doesn't lock anyone out on the spot.</li>
+</ul></section>
+<figure><img src="img/noncompliance-actions.png" alt="Compliance policy actions: email end user immediately, mark noncompliant after 1 day" style="max-width:760px;margin:0 auto;display:block" loading="lazy">
+<figcaption>Notify immediately, enforce after a day.</figcaption></figure>
+<section><h2>Controlling Windows versions and patches</h2>
+<p>The update ring from the <a href="intune-compliance-bitlocker.html">baseline</a> sets delays. Two more policies add control:</p>
+<ul>
+<li><b>A feature update policy</b> holds devices on <b>Windows 11 26H2</b> until IT approves the next version. Monthly security updates still install as normal.</li>
+<li><b>An expedited quality update</b>, an emergency patch drill. It pushes the November security update right away, skipping the ring's delays, and enforces the restart after 1 day. It only acts on devices that are behind that patch level, so up-to-date PCs are left alone.</li>
+</ul>
+<p>Both depend on a tenant setting that lets Intune use Windows diagnostic data. Without it, the policies save but never take effect, which is easy to miss.</p></section>
+<figure><img src="img/feature-update-policy.png" alt="Feature update policy holding devices on Windows 11 26H2" style="max-width:760px;margin:0 auto;display:block" loading="lazy">
+<figcaption>Holding the fleet on one Windows version.</figcaption></figure>
+<figure><img src="img/expedite-policy.png" alt="Expedite policy for the November 2026 security update with a 1-day restart deadline" style="max-width:760px;margin:0 auto;display:block" loading="lazy">
+<figcaption>The emergency patch policy.</figcaption></figure>
+<section><h2>What I'd add for a client</h2>
+<ul>
+<li><b>Limit who can read admin passwords and recovery keys.</b> Only IT roles, and stop users from viewing their own BitLocker keys in the self-service portal.</li>
+<li><b>Review the audit log.</b> Every LAPS password read is logged in Entra ID; checking it monthly shows who used admin access and when.</li>
+<li><b>Pilot feature updates first.</b> Move a small IT group to the next Windows version a few weeks ahead, then release it to everyone.</li>
+<li><b>Keep expedite for real emergencies</b>, like an actively exploited flaw. It forces restarts during the workday.</li>
+</ul></section>
+
+<div class="callout"><b>Want this for your business?</b> LAPS, compliance actions and update control are part of the Intune and Microsoft 365 baseline, from $950 for up to 25 users. <a href="/#contact">Book a free 20-minute call</a>.</div>
+<p><a href="/work/">← All case studies</a></p>
+</main>
+<footer><div class="in"><span>Crowther Endpoint &amp; Network · Meraki &amp; Intune for multi-site businesses</span>
+<span><a href="mailto:crowtherendpoint@gmail.com">crowtherendpoint@gmail.com</a> · <a href="https://github.com/Crowtherj599/meraki-intune-lab">Lab source on GitHub</a></span></div></footer>
+</body>
+</html>
